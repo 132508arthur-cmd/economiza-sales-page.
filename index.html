@@ -105,7 +105,8 @@ footer{background:#211631;color:#d9cfe3;padding:26px 0;font-size:10px}.foot{disp
  $('quizNext').addEventListener('click',()=>{if(answers[current]===null)return;if(current<9){current++;render();}else showResult();});
  $('quizBack').addEventListener('click',()=>{if(current>0){current--;render();}});
  function showResult(){
-  // La pregunta 10 mide interés en la herramienta, no hábitos de compra: se excluye de la puntuación.\n  const score=answers.slice(0,9).reduce((s,v)=>s+v,0);const groups={plan:0,tracking:0,budget:0};questions.forEach((q,i)=>{if(groups[q.c]!==undefined)groups[q.c]+=answers[i];});
+  // La pregunta 10 mide interés en la herramienta, no hábitos de compra: se excluye de la puntuación.
+  const score=answers.slice(0,9).reduce((s,v)=>s+v,0);const groups={plan:0,tracking:0,budget:0};questions.forEach((q,i)=>{if(groups[q.c]!==undefined)groups[q.c]+=answers[i];});
   const weakest=Object.entries(groups).sort((a,b)=>b[1]-a[1])[0][0];
   const insights={
    plan:["Tu punto de atención: la planificación","Tus respuestas sugieren que el reto aparece antes de llegar a la tienda: definir un límite y decidir qué necesitas llevar. Una lista preparada puede darte una referencia más clara."],
@@ -116,7 +117,8 @@ footer{background:#211631;color:#d9cfe3;padding:26px 0;font-size:10px}.foot{disp
   if(score>=14){title="Tus compras podrían necesitar más organización.";detail="Tus respuestas muestran varios momentos en los que el presupuesto puede quedar fuera de vista. No significa que estés haciendo todo mal: significa que hay espacio para cambiar la forma de planificar y registrar tus compras.";}
   else if(score>=7){title="Tienes algunos hábitos, pero todavía hay puntos ciegos.";detail="Ya tienes una base, aunque algunas partes de la compra pueden resultar difíciles de controlar. Reunir la lista, el presupuesto y los gastos puede hacer el proceso más claro.";}
   else{title="Ya tienes hábitos que te ayudan a organizarte.";detail="Tus respuestas muestran una buena base. Una herramienta para reunir tu lista, presupuesto y gastos puede ayudarte a mantener esa organización de forma más práctica.";}
-  const [insightTitle,insightText]=insights[weakest]||["Tu próximo paso","Empieza por reunir tu lista y tu presupuesto."];\n  const bridge={plan:"Empieza por preparar tu lista y decidir tu presupuesto antes de salir.",tracking:"Empieza por registrar los precios que conoces para consultar el total mientras organizas la compra.",budget:"Empieza por registrar lo que ya has comprado y revisar cuánto presupuesto te queda."}[weakest];
+  const [insightTitle,insightText]=insights[weakest]||["Tu próximo paso","Empieza por reunir tu lista y tu presupuesto."];
+  const bridge={plan:"Empieza por preparar tu lista y decidir tu presupuesto antes de salir.",tracking:"Empieza por registrar los precios que conoces para consultar el total mientras organizas la compra.",budget:"Empieza por registrar lo que ya has comprado y revisar cuánto presupuesto te queda."}[weakest];
   $('quizCard').innerHTML='<div class="quiz-result"><div class="quiz-result-icon">✓</div><div class="quiz-tag">TU RESULTADO · 10 RESPUESTAS</div><h2>'+title+'</h2><p>'+detail+'</p><div class="quiz-insight"><strong>'+insightTitle+'</strong>'+insightText+'</div><div class="quiz-insight" style="background:#effbea;border-color:#d8edc8;color:#214b30"><strong>Tu primer paso recomendado</strong>'+bridge+'</div><button class="quiz-next" id="showSales" type="button">Descubrir Economiza y cómo funciona ↓</button><div class="result-note">Este resultado es orientativo y se basa únicamente en tus respuestas. No es una evaluación financiera ni una promesa de ahorro.</div></div>';
   if(typeof fbq==='function')fbq('trackCustom','QuizCompleted',{score:score,mainDifficulty:weakest});
   $('showSales').addEventListener('click',()=>{const sales=$('salesExperience');sales.hidden=false;sales.scrollIntoView({behavior:'smooth',block:'start'});});
