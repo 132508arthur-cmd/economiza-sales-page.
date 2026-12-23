@@ -19,7 +19,7 @@ header{height:68px;display:flex;align-items:center;background:#fff;position:stic
 .quiz-intro{text-align:center;margin:0 auto 25px;max-width:680px}.quiz-tag{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e6d9f0;border-radius:30px;padding:8px 14px;color:var(--purple);font-size:10px;font-weight:800;letter-spacing:1px;box-shadow:0 5px 18px #3a1d4b0b}
 .quiz-intro h1{font:800 clamp(34px,6vw,51px)/1.06 Manrope;letter-spacing:-2px;margin:17px 0 12px;color:var(--ink)}.quiz-intro h1 em{font-style:normal;color:var(--purple)}.quiz-intro p{color:var(--muted);font-size:14px;line-height:1.75;margin:0 auto;max-width:570px}
 .quiz-card{background:#fff;border:1px solid #e8def0;border-radius:25px;padding:clamp(21px,4vw,36px);box-shadow:0 24px 65px #3a1d4b16}
-.quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#71677d;font-weight:800;margin-bottom:12px}.quiz-progress{height:9px;background:#f0eaf5;border-radius:20px;overflow:hidden;margin-bottom:27px}.quiz-progress span{display:block;width:10%;height:100%;background:linear-gradient(90deg,#6d28d9,#c7f36b);border-radius:20px;transition:width .3s}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#71677d;font-weight:800;margin-bottom:12px}.quiz-progress{height:9px;background:#f0eaf5;border-radius:20px;overflow:hidden;margin-bottom:27px}.quiz-progress span{display:block;width:12.5%;height:100%;background:linear-gradient(90deg,#6d28d9,#c7f36b);border-radius:20px;transition:width .3s}
 .quiz-question{font:800 clamp(22px,4vw,30px)/1.2 Manrope;letter-spacing:-.7px;margin:0 0 9px;color:var(--ink)}.quiz-help{font-size:12px;color:#81768b;line-height:1.65;margin:0 0 19px}
 .quiz-options{display:grid;gap:10px}.quiz-option{width:100%;text-align:left;border:1.5px solid #e9e1f0;border-radius:15px;padding:15px 16px;background:#fff;color:#30233d;font:600 13px 'DM Sans',sans-serif;cursor:pointer;transition:.18s;display:flex;align-items:center;gap:12px}.quiz-option:hover{border-color:#9c70bd;background:#fcf9ff;transform:translateY(-1px)}.quiz-option.selected{border-color:var(--purple);background:#f5effb;box-shadow:0 0 0 2px #7544a21a}.quiz-letter{height:29px;width:29px;flex:0 0 29px;border-radius:10px;background:#f2eaff;color:var(--purple);display:grid;place-items:center;font-weight:800;font-size:11px}.quiz-option.selected .quiz-letter{background:var(--purple);color:white}
 .quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:23px}.quiz-back{border:0;background:transparent;color:#71677d;font-size:12px;font-weight:800;padding:12px;cursor:pointer}.quiz-next{border:0;background:#146c43;color:#fff;border-radius:30px;padding:14px 23px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px #4b236c25;transition:.2s}.quiz-next:hover{background:#32154e;transform:translateY(-1px)}.quiz-next:disabled{opacity:.38;cursor:not-allowed;transform:none}
@@ -49,7 +49,7 @@ footer{background:#211631;color:#d9cfe3;padding:26px 0;font-size:10px}.foot{disp
   <div class="quiz-intro">
    <div class="quiz-tag">✦ TEST RÁPIDO · 8 PREGUNTAS · 2 MINUTOS</div>
    <h1>¿Llegas a caja y te preguntas <em>cómo has gastado tanto</em> en la compra?</h1>
-   <p>Responde 10 preguntas rápidas para descubrir qué parte de tus compras te cuesta más controlar. Al final verás una orientación basada en tus respuestas y una herramienta práctica que puedes utilizar para organizarte.</p>
+   <p>Responde 8 preguntas rápidas para descubrir qué parte de tus compras te cuesta más controlar. Al final verás una orientación basada en tus respuestas y una herramienta práctica que puedes utilizar para organizarte.</p>
   </div>
   <div class="quiz-card" id="quizCard">
    <div class="quiz-top"><span id="quizStep">PREGUNTA 1 DE 10</span><span id="quizPercent">10%</span></div>
@@ -103,8 +103,8 @@ footer{background:#211631;color:#d9cfe3;padding:26px 0;font-size:10px}.foot{disp
  $('quizNext').addEventListener('click',()=>{if(answers[current]===null)return;if(current<questions.length-1){current++;render();}else showResult();});
  $('quizBack').addEventListener('click',()=>{if(current>0){current--;render();}});
  function showResult(){
-  // La pregunta 10 mide interés en la herramienta, no hábitos de compra: se excluye de la puntuación.
-  const score=answers.slice(0,questions.length-1).reduce((s,v)=>s+v,0);const groups={plan:0,tracking:0,budget:0};questions.forEach((q,i)=>{if(groups[q.c]!==undefined)groups[q.c]+=answers[i];});
+  // La última pregunta mide interés en la herramienta, no hábitos de compra: se excluye de la puntuación.
+  const score=answers.slice(0,questions.length-1).reduce((s,v)=>s+v,0);const groups={plan:0,tracking:0,budget:0};questions.slice(0,questions.length-1).forEach((q,i)=>{if(groups[q.c]!==undefined)groups[q.c]+=answers[i];});
   const weakest=Object.entries(groups).sort((a,b)=>b[1]-a[1])[0][0];
   const insights={
    plan:["Tu punto de atención: la planificación","Tus respuestas sugieren que el reto aparece antes de llegar a la tienda: definir un límite y decidir qué necesitas llevar. Una lista preparada puede darte una referencia más clara."],
