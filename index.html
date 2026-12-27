@@ -83,6 +83,18 @@ footer{background:#211631;color:#d9cfe3;padding:26px 0;font-size:10px}.foot{disp
 </div>
 <script>
 (()=> {
+ const questions=[
+  {q:"Antes de salir de casa, ¿defines cuánto puedes gastar en esta compra?",h:"Empecemos por el momento en que decides cuánto llevar.",c:"plan",a:["Sí, tengo un límite claro.","Tengo una idea, pero no una cifra definida.","No suelo fijar un presupuesto."]},
+  {q:"¿Preparas una lista y la sigues cuando estás en el supermercado?",h:"Una lista puede ayudarte a distinguir lo que necesitas de lo que aparece en el camino.",c:"plan",a:["Sí, preparo mi lista y casi siempre la sigo.","La preparo, pero termino agregando varias cosas.","Muchas veces voy sin lista."]},
+  {q:"Cuando agregas productos al carrito, ¿sabes cuánto suma tu compra?",h:"Piensa en lo que pasa mientras recorres los pasillos.",c:"tracking",a:["Sí, llevo la cuenta de lo que voy agregando.","A veces calculo mentalmente, pero puedo equivocarme.","No lo sé hasta llegar a la caja."]},
+  {q:"Cuando llega el momento de pagar, ¿el total suele ser mayor de lo que imaginabas?",h:"Este es uno de los momentos más frustrantes para muchas personas.",c:"tracking",a:["Casi nunca; normalmente sé cuánto voy a pagar.","A veces me sorprende un poco.","Sí, muchas veces me sorprende bastante."]},
+  {q:"Después de comprar, ¿puedes decir cuánto gastaste en supermercado durante la semana o el mes?",h:"Sin registrar los gastos, es fácil perder la referencia.",c:"tracking",a:["Sí, lo registro o lo reviso con frecuencia.","Tengo una idea aproximada.","No, me cuesta saber cuánto se fue."]},
+  {q:"Si ya hiciste una parte de las compras, ¿sabes cuánto presupuesto te queda?",h:"Tener esa referencia puede ayudarte antes de seguir agregando productos.",c:"budget",a:["Sí, sé cuánto me queda.","Puedo estimarlo, pero no siempre con precisión.","No, normalmente tengo que revisar o calcularlo después."]},
+  {q:"¿Cómo te sientes cuando intentas recordar en qué se fue el dinero del supermercado?",h:"Vamos a mirar el efecto de no tener los gastos reunidos.",c:"budget",a:["Tranquilo/a, tengo mis gastos organizados.","A veces me cuesta recordar todos los gastos.","Me frustra no tener claro en qué se fue el dinero."]},
+  {q:"Si pudieras ver tu lista, los precios que introduces y el presupuesto restante en un solo lugar, ¿te ayudaría?",h:"La última pregunta: piensa en lo que te daría más tranquilidad en tu próxima compra.",c:"need",a:["Sí, me ayudaría a mantener mi organización.","Mucho; necesito tener más claridad.","Sí. Quiero dejar de improvisar y llevar mejor mis gastos."]}
+ ];
+ const answers=Array(questions.length).fill(null);let current=0;
+ const $=id=>document.getElementById(id);
  const marketSelect=$('marketSelect');
  const marketCopy={
   latam:{headline:'Tu dinero cuesta mucho ganarlo. <em>Organiza mejor cada compra.</em>',lead:'Después de responder al test, tienes una orientación sobre qué parte de la compra puede costarte más controlar. Economiza te ayuda a reunir tu lista, el presupuesto que decides y los gastos que registras, para que puedas comprar con más planificación y menos sorpresas.',cta:'QUIERO ORGANIZAR MI PRÓXIMA COMPRA →'},
@@ -100,18 +112,6 @@ footer{background:#211631;color:#d9cfe3;padding:26px 0;font-size:10px}.foot{disp
  if(browserLang.includes('ar'))marketSelect.value='ar';else if(browserLang.includes('cl'))marketSelect.value='cl';
  marketSelect.addEventListener('change',()=>setMarket(marketSelect.value));
  setMarket(marketSelect.value);
- const questions=[
-  {q:"Antes de salir de casa, ¿defines cuánto puedes gastar en esta compra?",h:"Empecemos por el momento en que decides cuánto llevar.",c:"plan",a:["Sí, tengo un límite claro.","Tengo una idea, pero no una cifra definida.","No suelo fijar un presupuesto."]},
-  {q:"¿Preparas una lista y la sigues cuando estás en el supermercado?",h:"Una lista puede ayudarte a distinguir lo que necesitas de lo que aparece en el camino.",c:"plan",a:["Sí, preparo mi lista y casi siempre la sigo.","La preparo, pero termino agregando varias cosas.","Muchas veces voy sin lista."]},
-  {q:"Cuando agregas productos al carrito, ¿sabes cuánto suma tu compra?",h:"Piensa en lo que pasa mientras recorres los pasillos.",c:"tracking",a:["Sí, llevo la cuenta de lo que voy agregando.","A veces calculo mentalmente, pero puedo equivocarme.","No lo sé hasta llegar a la caja."]},
-  {q:"Cuando llega el momento de pagar, ¿el total suele ser mayor de lo que imaginabas?",h:"Este es uno de los momentos más frustrantes para muchas personas.",c:"tracking",a:["Casi nunca; normalmente sé cuánto voy a pagar.","A veces me sorprende un poco.","Sí, muchas veces me sorprende bastante."]},
-  {q:"Después de comprar, ¿puedes decir cuánto gastaste en supermercado durante la semana o el mes?",h:"Sin registrar los gastos, es fácil perder la referencia.",c:"tracking",a:["Sí, lo registro o lo reviso con frecuencia.","Tengo una idea aproximada.","No, me cuesta saber cuánto se fue."]},
-  {q:"Si ya hiciste una parte de las compras, ¿sabes cuánto presupuesto te queda?",h:"Tener esa referencia puede ayudarte antes de seguir agregando productos.",c:"budget",a:["Sí, sé cuánto me queda.","Puedo estimarlo, pero no siempre con precisión.","No, normalmente tengo que revisar o calcularlo después."]},
-  {q:"¿Cómo te sientes cuando intentas recordar en qué se fue el dinero del supermercado?",h:"Vamos a mirar el efecto de no tener los gastos reunidos.",c:"budget",a:["Tranquilo/a, tengo mis gastos organizados.","A veces me cuesta recordar todos los gastos.","Me frustra no tener claro en qué se fue el dinero."]},
-  {q:"Si pudieras ver tu lista, los precios que introduces y el presupuesto restante en un solo lugar, ¿te ayudaría?",h:"La última pregunta: piensa en lo que te daría más tranquilidad en tu próxima compra.",c:"need",a:["Sí, me ayudaría a mantener mi organización.","Mucho; necesito tener más claridad.","Sí. Quiero dejar de improvisar y llevar mejor mis gastos."]}
- ];
- const answers=Array(questions.length).fill(null);let current=0;
- const $=id=>document.getElementById(id);
  function render(){
   const q=questions[current];$('quizStep').textContent='PREGUNTA '+(current+1)+' DE '+questions.length;$('quizPercent').textContent=Math.round((current+1)/questions.length*100)+'%';$('quizProgress').style.width=Math.round((current+1)/questions.length*100)+'%';$('quizQuestion').textContent=q.q;
   $('quizHelp').textContent=q.h;$('quizOptions').innerHTML='';
